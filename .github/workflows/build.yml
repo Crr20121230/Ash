@@ -12,9 +12,6 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
-
     - name: Generate Project Files
       run: |
         mkdir -p app/src/main/java/com/phone/app app/src/main/assets
@@ -99,10 +96,9 @@ jobs:
       run: |
         wget https://services.gradle.org/distributions/gradle-8.1.1-bin.zip
         unzip -q gradle-8.1.1-bin.zip
-        echo "$PWD/gradle-8.1.1/bin" >> $GITHUB_PATH
 
     - name: Build APK
-      run: gradle assembleDebug --no-daemon
+      run: ./gradle-8.1.1/bin/gradle assembleDebug --no-daemon
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
